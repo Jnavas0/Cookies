@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Cookies is a private intelligence search interface for authoritative public and local information."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light" />
+    <title>Cookies — Private intelligence</title>
+    <link rel="icon" href="cookies-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="premium.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main>
+        <section class="search-stage" id="search-stage" aria-label="Cookies search">
+          <a class="home-brand" href="index.html" aria-label="Cookies home">
+            <img src="cookies-logo.svg" alt="" />
+            <span class="brand-copy">
+              <strong>Cookies</strong>
+              <small>Private intelligence</small>
+            </span>
+          </a>
+
+          <div class="search-modes" role="group" aria-label="Search mode">
+            <button class="mode-button active" type="button" data-mode="public">Public</button>
+            <button class="mode-button" type="button" data-mode="private">Private files</button>
+            <button class="mode-button" type="button" data-mode="combined">Combined</button>
+            <button class="mode-button" type="button" data-mode="monitor">Monitor</button>
+          </div>
+
+          <form class="search-form" id="search-form" role="search">
+            <label class="sr-only" for="search-input">Search with Cookies</label>
+            <div class="search-box">
+              <span class="search-glyph" aria-hidden="true"></span>
+              <input
+                id="search-input"
+                name="query"
+                type="search"
+                inputmode="search"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="Search public knowledge"
+              />
+              <button class="clear-button" id="clear-button" type="button" aria-label="Clear search">×</button>
+              <button class="search-button" type="submit">Search</button>
+            </div>
+          </form>
+
+          <p class="search-disclosure" id="search-disclosure"></p>
+
+          <div class="private-import" id="private-import" hidden>
+            <label class="file-button" for="private-files">Add local documents</label>
+            <input id="private-files" type="file" accept=".txt,.md,.csv,.json,.html,.htm" multiple hidden />
+            <span id="private-file-status">Files stay in this browser session and are never uploaded.</span>
+          </div>
+
+          <div class="monitor-home" id="monitor-home" hidden>
+            <p>Monitored topics remain in this browser session. Run a search, then select Monitor query.</p>
+            <div id="monitor-home-list"></div>
+          </div>
+        </section>
+
+        <section class="results-view" id="results-view" aria-live="polite" hidden>
+          <div class="results-toolbar">
+            <div>
+              <p class="eyebrow">Business intelligence search</p>
+              <h2 id="results-title">Results</h2>
+            </div>
+            <div class="result-actions">
+              <label class="sort-control" for="result-sort">
+                <span>Sort</span>
+                <select id="result-sort">
+                  <option value="relevance">Relevance</option>
+                  <option value="newest">Newest records</option>
+                  <option value="largest">Largest awards</option>
+                </select>
+              </label>
+              <button class="utility-button" id="export-button" type="button" title="Download visible results as CSV">Export</button>
+              <button class="utility-button" id="save-query-button" type="button" title="Save this query in the session">Save query</button>
+              <button class="utility-button" id="monitor-query-button" type="button" title="Monitor this query in the session">Monitor query</button>
+              <button class="utility-button" id="workspace-button" type="button" title="Open saved research">Workspace <span id="workspace-count">0</span></button>
+              <button class="utility-button" id="print-button" type="button" title="Print this research brief">Print</button>
+            </div>
+          </div>
+
+          <div class="results-meta">
+            <span id="results-count">Consulting the index</span>
+            <span id="database-status">Checking public databases</span>
+          </div>
+
+          <div class="source-bar" id="source-bar" hidden>
+            <div class="source-filters" role="group" aria-label="Filter by source">
+              <button class="source-filter active" type="button" data-source="all" data-label="All">All</button>
+              <button class="source-filter" type="button" data-source="private" data-label="Private">Private</button>
+              <button class="source-filter" type="button" data-source="market" data-label="Markets">Markets</button>
+              <button class="source-filter" type="button" data-source="sec" data-label="Companies & filings">Companies & filings</button>
+              <button class="source-filter" type="button" data-source="spending" data-label="Buyers & contracts">Buyers & contracts</button>
+              <button class="source-filter" type="button" data-source="federal" data-label="Policy">Policy</button>
+              <button class="source-filter" type="button" data-source="tax" data-label="Tax-exempt">Tax-exempt</button>
+              <button class="source-filter" type="button" data-source="fec" data-label="Politics">Politics</button>
+              <button class="source-filter" type="button" data-source="wikipedia" data-label="Background">Background</button>
+              <button class="source-filter image-filter" id="visuals-tab" type="button" role="tab" aria-selected="false">Images</button>
+            </div>
+          </div>
+
+          <div class="research-paths" id="research-paths" aria-label="Continue researching" hidden></div>
+
+          <details class="advanced-panel" id="advanced-panel" hidden>
+            <summary>Advanced filters</summary>
+            <div class="advanced-grid">
+              <label>
+                <span>From date</span>
+                <input id="date-from" type="date" />
+              </label>
+              <label>
+                <span>To date</span>
+                <input id="date-to" type="date" />
+              </label>
+              <label>
+                <span>Authority</span>
+                <select id="authority-filter">
+                  <option value="all">All sources</option>
+                  <option value="official">Official and regulatory</option>
+                  <option value="private">Private documents</option>
+                </select>
+              </label>
+              <label class="check-filter">
+                <input id="exact-filter" type="checkbox" />
+                <span>Exact phrase in title or passage</span>
+              </label>
+            </div>
+          </details>
+
+          <details class="database-panel" id="database-panel" hidden>
+            <summary>
+              <span>Search primary databases directly</span>
+              <small>SEC, contracts, policy, tax-exempt records, political finance, and vendors</small>
+            </summary>
+            <nav class="database-dock" id="database-dock" aria-label="Search authoritative databases"></nav>
+          </details>
+
+          <div class="loading-state" id="loading-state" aria-label="Loading results">
+            <div class="loading-line long"></div>
+            <div class="loading-line medium"></div>
+            <div class="loading-line short"></div>
+            <div class="loading-line long"></div>
+            <div class="loading-line medium"></div>
+          </div>
+
+          <div class="error-state" id="error-state" hidden>
+            <p class="eyebrow">The index did not respond</p>
+            <h3>We could not complete this search.</h3>
+            <p>Check your connection and try again. Your query was not retained by Cookies.</p>
+            <button class="secondary-button" id="retry-button" type="button">Retry search</button>
+          </div>
+
+          <div class="results-layout" id="results-layout" hidden>
+            <div class="results-list" id="results-list"></div>
+            <aside class="research-memo" id="research-memo" aria-labelledby="memo-title">
+              <div class="memo-heading">
+                <div>
+                  <p class="eyebrow">Cross-source brief</p>
+                  <h3 id="memo-title">Research summary</h3>
+                </div>
+                <button class="copy-button" id="copy-summary-button" type="button" title="Copy research summary">Copy</button>
+              </div>
+              <div id="memo-content"></div>
+            </aside>
+          </div>
+
+          <div class="visual-grid" id="visual-grid" hidden></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="workspace-dialog" id="workspace-dialog" aria-labelledby="workspace-title">
+      <div class="workspace-header">
+        <div>
+          <p class="eyebrow">Session-only research</p>
+          <h2 id="workspace-title">Workspace</h2>
+        </div>
+        <button class="workspace-close" id="workspace-close" type="button" aria-label="Close workspace">×</button>
+      </div>
+      <div class="workspace-section">
+        <h3>Saved queries</h3>
+        <div id="saved-query-list"></div>
+      </div>
+      <div class="workspace-section">
+        <h3>Monitored topics</h3>
+        <div id="monitor-list"></div>
+      </div>
+      <div class="workspace-section">
+        <h3>Collected records</h3>
+        <div id="collection-list"></div>
+      </div>
+      <p class="workspace-note">Nothing in this workspace is written to disk. Closing or refreshing the page clears it.</p>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
